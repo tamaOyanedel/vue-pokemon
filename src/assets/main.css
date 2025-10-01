@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: linear-gradient(180deg, #6ec6ff 0%, #b3e5fc 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+
+  /* Marca de agua con Pokéballs */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 496 496'%3E%3Cpath fill='rgba(255,255,255,0.15)' d='M248,0C111.033,0,0,111.033,0,248s111.033,248,248,248s248-111.033,248-248S384.967,0,248,0z M248,96 c83.813,0,152,68.187,152,152s-68.187,152-152,152S96,331.813,96,248S164.187,96,248,96z M248,288c-22.057,0-40-17.943-40-40 s17.943-40,40-40s40,17.943,40,40S270.057,288,248,288z'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 150px 150px;
+}
+
+.pokemon-title {
+  font-family: 'Luckiest Guy', cursive;
+  font-size: 2rem;
+  color: #ffcb05;
+  text-shadow: 
+    -2px -2px 0 #2a75bb,
+     2px -2px 0 #2a75bb,
+    -2px  2px 0 #2a75bb,
+     2px  2px 0 #2a75bb;
+  text-align: center;
+}
