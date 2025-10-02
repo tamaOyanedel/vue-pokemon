@@ -13,6 +13,11 @@ body {
   background-size: 150px 150px;
 }
 
+.pokedex-navbar {
+  background-color: #cc0000; /* rojo Pokédex */
+  border-bottom: 4px solid #222;
+}
+
 .pokemon-title {
   font-family: 'Luckiest Guy', cursive;
   font-size: 2rem;

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
-import PokemonList from "./PokemonList.vue";
+import PokemonList from "../components/PokemonList.vue";
 
 const pokemones = ref([]);
 const loading = ref(true);
@@ -35,7 +35,7 @@ const filtered = computed(() => {
   return pokemones.value.filter((p) => p.nombre.toLowerCase().includes(q));
 });
 
-async function cargarPokemones(limit = 50, offset = 0) {
+async function cargarPokemones(limit = 150, offset = 0) {
   loading.value = true;
   loadError.value = "";
   try {
@@ -79,41 +79,35 @@ onMounted(() => {
 </script>
 
 <template>
-  <nav class="navbar navbar-expand-lg pokedex-navbar fixed-top shadow">
-    <div class="container-fluid">
-        <h1 class="pokemon-title mb-0 mt-3">Buscador de Pokémon</h1>
-    </div>
-  </nav>
-
-  <section class="container py-4">
+  <section class="container py-5">
 
     <div v-if="loading" class="alert alert-info">Cargando Pokémon...</div>
     <div v-else-if="loadError" class="alert alert-danger d-flex justify-content-between align-items-center">
       <span>{{ loadError }}</span>
-      <button class="btn btn-sm btn-outline-light" @click="cargarPokemones()">Reintentar</button>
+      <button class="btn btn-sm btn-outline-danger" @click="cargarPokemones()">Reintentar</button>
     </div>
 
     <form v-if="!loading && !loadError" novalidate @submit.prevent="onSubmit" class="mb-3">
-      <div class="row g-2 align-items-start">
-        <div class="col text-center">
-          <label class="form-label" for="query">Busca tu Pokémon</label>
-          <input
-            id="query"
-            type="text"
-            class="form-control"
-            :class="{ 'is-invalid': showError }"
-            placeholder="Ej: pikachu"
-            v-model.trim="query"
-            @input="onInput"
-          />
-          <div class="invalid-feedback">
-            {{ errorMsg }}
+        <div class="text-center">
+          <label class="form-label" for="query"><h1 class="text-center text-uppercase fw-bold mb-4">Busca tu Pokémon</h1></label>
+          <div class="d-flex justify-content-between">
+            <input
+              id="query"
+              type="text"
+              class="form-control me-2"
+              :class="{ 'is-invalid': showError }"
+              placeholder="Ej: pikachu"
+              v-model.trim="query"
+              @input="onInput"
+            />
+            <div class="invalid-feedback">
+              {{ errorMsg }}
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-danger" @click="limpiar">
+              Limpiar
+            </button>
           </div>
         </div>
-        <button type="button" class="btn btn-outline-secondary" @click="limpiar">
-            Limpiar
-        </button>
-      </div>
     </form>
 
     <div v-if="!loading && !loadError && filtered.length === 0" class="alert alert-warning">
@@ -125,8 +119,4 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.pokedex-navbar {
-  background-color: #cc0000; /* rojo Pokédex */
-  border-bottom: 4px solid #222;
-}
 </style>

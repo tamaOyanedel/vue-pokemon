@@ -28,58 +28,64 @@ function bgForPokemon(pokemon) {
 </script>
 
 <template>
-  <div
-    class="pokemon-card shadow-lg rounded-4 p-3 h-100 d-flex flex-column"
-    :style="{ background: bgForPokemon(pokemon) }"
-    @mouseenter="isHovered = true"
-    @mouseleave="isHovered = false"
+  <!-- Router link a ruta dinámica -->
+  <router-link
+    class="text-decoration-none" 
+    :to="{ name: 'PokemonByName', params: { name: pokemon.nombre.toLowerCase() } }"
   >
-    <!-- Encabezado -->
-    <div class="d-flex justify-content-between align-items-center mb-2">
-      <h4 class="card-title text-uppercase fw-bold text-light">
-        {{ pokemon.nombre }}
-      </h4>
-      <span class="badge bg-dark text-warning">HP {{ pokemon.hp }}</span>
-    </div>
-
-    <!-- Imagen central -->
-    <div class="text-center my-3 flex-grow-1">
-      <img
-        :src="isHovered ? pokemon.shiny : pokemon.sprite"
-        :alt="pokemon.nombre"
-        class="img-fluid"
-        style="max-height: 180px; transition: transform 0.3s;"
-        :class="{ 'scale-hover': isHovered }"
-      />
-    </div>
-
-    <!-- Tipos -->
-    <div class="mb-2 text-center">
-      <span
-        v-for="t in pokemon.tipos"
-        :key="t"
-        class="badge rounded-pill bg-light text-dark border me-1"
-      >
-        {{ t }}
-      </span>
-    </div>
-
-    <!-- Características -->
-    <div class="card-footer my-2 small">
-      <div class="row text-center text-light">
-        <div class="col-4"><strong>Ataque</strong> {{ pokemon.attack }}</div>
-        <div class="col-4"><strong>Especial:</strong> {{ pokemon["special-attack"] }}</div>
-        <div class="col-4"><strong>Defensa</strong> {{ pokemon.defense }}</div>
+    <div
+      class="pokemon-card shadow-lg rounded-4 p-3 h-100 d-flex flex-column"
+      :style="{ background: bgForPokemon(pokemon) }"
+      @mouseenter="isHovered = true"
+      @mouseleave="isHovered = false"
+    >
+      <!-- Encabezado -->
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h4 class="card-title text-uppercase fw-bold text-light">
+          {{ pokemon.nombre }}
+        </h4>
+        <span class="badge bg-dark text-warning">HP {{ pokemon.hp }}</span>
       </div>
-    </div>
 
-    <!-- Detalles -->
-    <div class="bg-white rounded p-2 small flex-grow-0 text-center">
-      <p class="mb-1"><strong>Altura:</strong> {{ pokemon.altura }} dm</p>
-      <p class="mb-1"><strong>Peso:</strong> {{ pokemon.peso }} hg</p>
-    </div>
+      <!-- Imagen central -->
+      <div class="text-center my-3 flex-grow-1">
+        <img
+          :src="isHovered ? pokemon.shiny : pokemon.sprite"
+          :alt="pokemon.nombre"
+          class="img-fluid"
+          style="max-height: 180px; transition: transform 0.3s;"
+          :class="{ 'scale-hover': isHovered }"
+        />
+      </div>
 
-  </div>
+      <!-- Tipos -->
+      <div class="mb-2 text-center">
+        <span
+          v-for="t in pokemon.tipos"
+          :key="t"
+          class="badge rounded-pill bg-light text-dark border me-1"
+        >
+          {{ t }}
+        </span>
+      </div>
+
+      <!-- Características -->
+      <div class="card-footer my-2 small">
+        <div class="row text-center text-light">
+          <div class="col-4"><strong>Ataque</strong> {{ pokemon.attack }}</div>
+          <div class="col-4"><strong>Especial:</strong> {{ pokemon["special-attack"] }}</div>
+          <div class="col-4"><strong>Defensa</strong> {{ pokemon.defense }}</div>
+        </div>
+      </div>
+
+      <!-- Detalles -->
+      <div class="bg-white rounded p-2 small flex-grow-0 text-center">
+        <p class="mb-1"><strong>Altura:</strong> {{ pokemon.altura }} dm</p>
+        <p class="mb-1"><strong>Peso:</strong> {{ pokemon.peso }} hg</p>
+      </div>
+
+    </div>
+  </router-link>
 </template>
 
 <style scoped>
