@@ -1,39 +1,18 @@
 <script setup>
-import { ref, onMounted, watch } from "vue";
+import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
+import PokemonService from "@/services/PokemonService";
 
 const route = useRoute();
 const pokemon = ref(null);
-const isHovered = ref(false);
 const loading = ref(true);
 
 async function fetchPokemon() {
   loading.value = true;
-  pokemon.value = null;
-
   try {
-    const { id, name} = route.params;
-
+    const { id, name } = route.params;
     const searchKey = id || name;
-    const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${searchKey}`);
-    if (!res.ok) throw new Error('Error HTTP ${res.status}');
-
-    const data = await res.json();
-    pokemon.value = {
-      id: data.id,
-      nombre: data.name,
-      sprite: data.sprites.other["official-artwork"].front_default,
-      shiny: data.sprites.front_shiny,
-      tipos: data.types.map((t) => t.type.name),
-      peso: data.weight,
-      altura: data.height,
-      hp: data.stats.find((s) => s.stat.name === "hp")?.base_stat,
-      attack: data.stats.find((s) => s.stat.name === "attack")?.base_stat,
-      defense: data.stats.find((s) => s.stat.name === "defense")?.base_stat,
-      "special-attack": data.stats.find((s) => s.stat.name === "special-attack")?.base_stat,
-      "special-defense": data.stats.find((s) => s.stat.name === "special-defense")?.base_stat,
-      speed: data.stats.find((s) => s.stat.name === "speed")?.base_stat,
-    };
+    pokemon.value = await PokemonService.getPokemonByIdOrName(searchKey);
   } catch (err) {
     console.error("Error cargando Pokémon:", err);
     pokemon.value = null;
@@ -42,9 +21,7 @@ async function fetchPokemon() {
   }
 }
 
-onMounted(() => {
-  fetchPokemon();
-});
+onMounted(fetchPokemon);
 </script>
 
 <!-- src/views/PokemonDetail.vue -->

@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from "vue-router";
-import Home from "../views/Home.vue";
-import BuscadorPokemon from "../views/BuscadorPokemon.vue";
+import Home from "../views/HomeView.vue";
+import BuscadorPokemon from "../views/BuscadorPokemonView.vue";
 import PokemonList from "../components/PokemonList.vue";
-import About from "../views/About.vue";
+import About from "../views/AboutView.vue"
 
 const routes = [
   {
@@ -25,14 +25,14 @@ const routes = [
   {
     path: "/pokemon/:id",
     name: "PokemonDetail",
-    component: () => import("../views/PokemonDetail.vue"),
+    component: () => import("../views/PokemonDetailView.vue"),
     props: true,
   },
   // Ruta dinámica por nombre
   {
     path: "/pokemon/name/:name",
     name: "PokemonByName",
-    component: () => import("../views/PokemonDetail.vue"),
+    component: () => import("../views/PokemonDetailView.vue"),
     props: true,
   },
   {

@@ -1,5 +1,5 @@
 <script setup>
-import PokemonCard from "./PokemonCard.vue";
+import PokemonCard from './UI/PokemonCard.vue';
 defineProps({ pokemones: Array });
 </script>
 

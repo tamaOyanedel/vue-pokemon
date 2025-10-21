@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import PokemonList from "../components/PokemonList.vue";
+import PokemonService from "@/services/PokemonService";
 
 const pokemones = ref([]);
 const loading = ref(true);
@@ -17,6 +18,7 @@ function onSubmit() {
 function onInput() {
   if (touched.value) validate();
 }
+
 function limpiar() {
   query.value = "";
   touched.value = false;
@@ -39,35 +41,10 @@ async function cargarPokemones(limit = 150, offset = 0) {
   loading.value = true;
   loadError.value = "";
   try {
-    const res = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-
-    // Para cada Pokémon, pedimos detalles extra
-    pokemones.value = await Promise.all(
-      data.results.map(async (item) => {
-        const detailRes = await fetch(item.url);
-        const details = await detailRes.json();
-        return {
-            id: details.id,
-            nombre: details.name,
-            sprite: details.sprites.other["official-artwork"].front_default,
-            shiny: details.sprites.front_shiny,
-            tipos: details.types.map((t) => t.type.name),
-            peso: details.weight,
-            altura: details.height,
-            hp: details.stats.find((s) => s.stat.name === "hp")?.base_stat,
-            attack: details.stats.find((s) => s.stat.name === "attack")?.base_stat,
-            defense: details.stats.find((s) => s.stat.name === "defense")?.base_stat,
-            "special-attack": details.stats.find((s) => s.stat.name === "special-attack")?.base_stat,
-            "special-defense": details.stats.find((s) => s.stat.name === "special-defense")?.base_stat,
-            speed: details.stats.find((s) => s.stat.name === "speed")?.base_stat
-        };
-      })
-    );
+    pokemones.value = await PokemonService.getPokemonList();
   } catch (err) {
-    loadError.value = "No se pudo cargar la lista desde PokeAPI.";
     console.error(err);
+    loadError.value = "No se pudo cargar la lista desde PokeAPI.";
   } finally {
     loading.value = false;
   }
@@ -117,6 +94,3 @@ onMounted(() => {
     <PokemonList v-else :pokemones="filtered" />
   </section>
 </template>
-
-<style scoped>
-</style>
